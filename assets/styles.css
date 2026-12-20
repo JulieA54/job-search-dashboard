@@ -30,42 +30,57 @@
     }
 }
 
-/* Arrière-plan global de l'application */
+/* Arrière-plan chaud et doux */
 [data-testid="stAppViewContainer"] {
-    background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #eef2ff 100%);
+    background: linear-gradient(135deg, #fdf6ee 0%, #faf3eb 55%, #f5e9dc 100%);
+    color: #2c241e;
 }
 
-/* Barre du haut transparente pour se fondre avec le fond */
+/* Barre du haut fondue dans le décor */
 [data-testid="stHeader"] {
-    background-color: rgba(240, 244, 255, 0.7);
+    background-color: rgba(253, 246, 238, 0.85);
 }
 
-/* Onglets en haut de page */
+/* Barre d'onglets : fine ligne discrète, sans cadre lourd */
 [data-baseweb="tab-list"] {
-    gap: 8px;
-    background-color: rgba(255, 255, 255, 0.65);
-    padding: 6px 8px;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    gap: 18px;
+    background-color: transparent;
+    border-bottom: 1px solid rgba(120, 83, 56, 0.22);
+    padding: 0 4px 4px 4px;
+    overflow-x: auto;
 }
 
+/* Onglets inactifs */
 [data-baseweb="tab"] {
-    border-radius: 8px;
-    padding: 8px 14px;
-    font-weight: 500;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 8px 4px;
+    font-weight: 400;
+    color: #6b5b4f;
+    white-space: nowrap;
 }
 
-/* Onglet actif */
-[aria-selected="true"] {
-    background-color: #ffffff !important;
-    color: #1d4ed8 !important;
-    box-shadow: 0 1px 4px rgba(29, 78, 216, 0.12);
+/* Onglet actif : gras + couleur chaude, sans fond blanc */
+[data-baseweb="tab"][aria-selected="true"] {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: #9a3412 !important;
+    font-weight: 700 !important;
 }
 
-/* Cartes KPI un peu plus propres */
+/* Barre de soulignement sous l'onglet actif */
+[data-baseweb="tab-highlight"] {
+    background-color: #c2410c !important;
+    height: 2.5px !important;
+}
+
+/* Cartes KPI légèrement chaleureuses */
 [data-testid="stMetric"] {
-    background-color: #ffffff;
+    background-color: rgba(255, 252, 247, 0.85);
+    border: 1px solid rgba(154, 52, 18, 0.12);
     padding: 14px 16px;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 2px 8px rgba(120, 83, 56, 0.06);
 }

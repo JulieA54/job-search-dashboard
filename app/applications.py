@@ -27,7 +27,7 @@ TYPES_EVENEMENT = [
 
 
 def render_applications() -> None:
-    st.title("📂 Candidatures")
+    st.title("Candidatures")
 
     # --- AJOUTER UNE CANDIDATURE ---
     with st.expander("➕ Ajouter une candidature"):

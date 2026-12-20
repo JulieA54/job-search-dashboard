@@ -21,7 +21,6 @@ def load_css() -> None:
 
 
 def render_dashboard() -> None:
-    st.title("📊 Vue d'ensemble")
 
     apps = fetch_all("SELECT * FROM candidatures")
     today_str = date.today().isoformat()
@@ -121,18 +120,17 @@ def main() -> None:
     init_db()
     st.set_page_config(
         page_title="Suivi de Recherche d'Emploi",
-        page_icon="💼",
         layout="wide",
         initial_sidebar_state="collapsed"
     )
     load_css()
 
 
-    st.title("💼 Recherche d'emploi")
+    st.title("Recherche d'emploi")
 
-    tab_dashboard, tab_apps, tab_interviews, tab_history, tab_docs, tab_companies = st.tabs([
+    tab_dashboard, tab_apps, tab_interviews, tab_companies, tab_history, tab_docs = st.tabs([
         "Tableau de bord",
-        "Mes candidatures",
+        "Candidatures",
         "Entretiens & Relances",
         "Mapping entreprises",
         "Historique",
