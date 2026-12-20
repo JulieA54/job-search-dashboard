@@ -29,3 +29,43 @@
         font-size: 1.35rem !important;
     }
 }
+
+/* Arrière-plan global de l'application */
+[data-testid="stAppViewContainer"] {
+    background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #eef2ff 100%);
+}
+
+/* Barre du haut transparente pour se fondre avec le fond */
+[data-testid="stHeader"] {
+    background-color: rgba(240, 244, 255, 0.7);
+}
+
+/* Onglets en haut de page */
+[data-baseweb="tab-list"] {
+    gap: 8px;
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: 6px 8px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+[data-baseweb="tab"] {
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 500;
+}
+
+/* Onglet actif */
+[aria-selected="true"] {
+    background-color: #ffffff !important;
+    color: #1d4ed8 !important;
+    box-shadow: 0 1px 4px rgba(29, 78, 216, 0.12);
+}
+
+/* Cartes KPI un peu plus propres */
+[data-testid="stMetric"] {
+    background-color: #ffffff;
+    padding: 14px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
