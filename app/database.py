@@ -1,17 +1,27 @@
 import os
 from pathlib import Path
+import streamlit as st
 from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
 
-DEFAULT_SQLITE_URL = f"sqlite:///{BASE_DIR / 'job_search.db'}"
-DATABASE_URL = os.getenv("DATABASE_URL") or DEFAULT_SQLITE_URL
+def get_database_url() -> str:
+    try:
+        if "DATABASE_URL" in st.secrets:
+            return st.secrets["DATABASE_URL"]
+    except Exception:
+        pass
+    return os.getenv("DATABASE_URL", "sqlite:///job_search.db")
+
+
+DATABASE_URL = get_database_url()
+
+# Petit garde-fou : certains hébergeurs fournissent postgres:// au lieu de postgresql://
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
-engine = create_engine(DATABASE_URL, connect_args=connect_args, future=True)
-
+engine = create_engine(DATABASE_URL, connect_args=connect_args, pool_pre_ping=True)
 
 def init_db() -> None:
     is_sqlite = DATABASE_URL.startswith("sqlite")
