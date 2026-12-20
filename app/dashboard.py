@@ -7,6 +7,8 @@ from app.applications import render_applications
 from app.calendar import render_calendar_and_followups, render_global_history
 from app.database import fetch_all, init_db
 from app.documents import render_documents
+from app.companies import render_companies_page
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CSS_PATH = BASE_DIR / "assets" / "styles.css"
@@ -144,6 +146,8 @@ def main() -> None:
         render_applications()
     elif selected_page == "Entretiens & Relances":
         render_calendar_and_followups()
+    elif selected_page == "🗺️ Mapping entreprises":
+        render_companies_page()
     elif selected_page == "Historique":
         render_global_history()
     elif selected_page == "Documents":
