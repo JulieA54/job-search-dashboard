@@ -56,7 +56,6 @@ def _get_applied_company_names() -> set[str]:
 
 def render_companies_page() -> None:
     st.title("🗺️ Mapping des entreprises")
-    st.caption("Prospection des entreprises du domaine, même si tu n'es pas encore sûre d'y postuler.")
 
     session = SessionLocal()
     try:

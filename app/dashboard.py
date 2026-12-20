@@ -126,35 +126,61 @@ def main() -> None:
     )
     load_css()
 
-    with st.sidebar:
-        st.markdown("## 💼 Recherche d'emploi")
-        st.divider()
+    # with st.sidebar:
+    #     st.markdown("## 💼 Recherche d'emploi")
+    #     st.divider()
 
-        pages = [
-            "Tableau de bord",
-            "Mes candidatures",
-            "Entretiens & Relances",
-            "Mapping entreprises",
-            "Historique",
-            "Documents",
-        ]
-        selected_page = st.radio("Navigation", options=pages)
+    #     pages = [
+    #         "Tableau de bord",
+    #         "Mes candidatures",
+    #         "Entretiens & Relances",
+    #         "Mapping entreprises",
+    #         "Historique",
+    #         "Documents",
+    #     ]
+    #     selected_page = st.radio("Navigation", options=pages)
 
-    if selected_page == "Tableau de bord":
+    # if selected_page == "Tableau de bord":
+    #     render_dashboard()
+    # elif selected_page == "Mes candidatures":
+    #     render_applications()
+    # elif selected_page == "Entretiens & Relances":
+    #     render_calendar_and_followups()
+    # elif selected_page == "Mapping entreprises":
+    #     render_companies_page()
+    # elif selected_page == "Historique":
+    #     render_global_history()
+    # elif selected_page == "Documents":
+    #     render_documents()
+    # else:
+    #     st.title(selected_page)
+    #     st.info("Ce module sera connecté dans les prochaines étapes.")
+
+    st.title("💼 Recherche d'emploi")
+
+    tab_dashboard, tab_apps, tab_interviews, tab_history, tab_docs, tab_companies = st.tabs([
+        "Tableau de bord",
+        "Mes candidatures",
+        "Entretiens & Relances",
+        "Mapping entreprises",
+        "Historique",
+        "Documents",
+    ])
+    with tab_dashboard:
         render_dashboard()
-    elif selected_page == "Mes candidatures":
+    with tab_apps:
         render_applications()
-    elif selected_page == "Entretiens & Relances":
+    with tab_interviews:
         render_calendar_and_followups()
-    elif selected_page == "Mapping entreprises":
+    with tab_companies:
         render_companies_page()
-    elif selected_page == "Historique":
+    with tab_history:
         render_global_history()
-    elif selected_page == "Documents":
+    with tab_docs:
         render_documents()
-    else:
-        st.title(selected_page)
-        st.info("Ce module sera connecté dans les prochaines étapes.")
+
+
+
 
 
 if __name__ == "__main__":
