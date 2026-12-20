@@ -43,12 +43,12 @@ def render_applications() -> None:
             statut = p3.selectbox("Statut", STATUTS, index=1)
 
             a1, a2, a3 = st.columns(3)
-            date_cand = a1.date_input("Date d'envoi", value=date.today())
+            date_cand = a1.date_input("Date d'envoi", value=date.today(), format="DD/MM/YYYY")
             canal = a2.text_input("Canal (LinkedIn, site carrière, cooptation...)")
             salaire = a3.text_input("Rémunération (souhaitée ou proposée)")
 
             s1, s2 = st.columns(2)
-            date_relance = s1.text_input("Date de prochaine relance (AAAA-MM-JJ)")
+            date_relance = s1.date_input("Date de prochaine relance", value=date.today(), format="DD/MM/YYYY")
             interet = s2.slider("Intérêt pour le poste (1 à 5)", 1, 5, 3)
 
             description_poste = st.text_area("Description du poste")
