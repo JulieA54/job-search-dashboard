@@ -21,8 +21,7 @@ def load_css() -> None:
 
 
 def render_dashboard() -> None:
-    st.title("📊 Vue d'ensemble de votre recherche d'emploi")
-    st.caption("Suivez vos candidatures, entretiens, relances et documents au même endroit.")
+    st.title("📊 Vue d'ensemble")
 
     apps = fetch_all("SELECT * FROM candidatures")
     today_str = date.today().isoformat()
