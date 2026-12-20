@@ -134,6 +134,7 @@ def main() -> None:
             "Tableau de bord",
             "Mes candidatures",
             "Entretiens & Relances",
+            "Mapping entreprises",
             "Historique",
             "Documents",
         ]
@@ -145,7 +146,7 @@ def main() -> None:
         render_applications()
     elif selected_page == "Entretiens & Relances":
         render_calendar_and_followups()
-    elif selected_page == "🗺️ Mapping entreprises":
+    elif selected_page == "Mapping entreprises":
         render_companies_page()
     elif selected_page == "Historique":
         render_global_history()
