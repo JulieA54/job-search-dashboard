@@ -29,8 +29,19 @@ TYPES_EVENEMENT = [
 def render_applications() -> None:
     st.title("Candidatures")
 
-    # --- AJOUTER UNE CANDIDATURE ---
+# --- AJOUTER UNE CANDIDATURE ---
     with st.expander("➕ Ajouter une candidature"):
+        prev_relance = st.checkbox("Prévoir une relance", value=False)
+        date_relance = (
+            st.date_input(
+                "Date de prochaine relance",
+                value=date.today(),
+                format="DD/MM/YYYY",
+            )
+            if prev_relance
+            else None
+        )
+
         with st.form("form_add_app", clear_on_submit=True):
             c1, c2, c3 = st.columns(3)
             entreprise = c1.text_input("Entreprise *")
@@ -47,9 +58,7 @@ def render_applications() -> None:
             canal = a2.text_input("Canal (LinkedIn, site carrière, cooptation...)")
             salaire = a3.text_input("Rémunération (souhaitée ou proposée)")
 
-            s1, s2 = st.columns(2)
-            date_relance = s1.date_input("Date de prochaine relance", value=date.today(), format="DD/MM/YYYY")
-            interet = s2.slider("Intérêt pour le poste (1 à 5)", 1, 5, 3)
+            interet = st.slider("Intérêt pour le poste (1 à 5)", 1, 5, 3)
 
             description_poste = st.text_area("Description du poste")
             ressenti = st.text_area("Ressenti personnel")
@@ -77,7 +86,7 @@ def render_applications() -> None:
                             "canal": canal.strip(),
                             "statut": statut,
                             "salaire": salaire.strip(),
-                            "date_relance": date_relance.strip(),
+                            "date_relance": str(date_relance) if date_relance else None,
                             "interet": interet,
                             "ressenti": ressenti.strip(),
                         },
