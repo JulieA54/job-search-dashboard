@@ -25,7 +25,6 @@ TYPES_EVENEMENT = [
     "Note libre",
 ]
 
-
 def render_applications() -> None:
     st.title("Candidatures")
 
@@ -53,10 +52,11 @@ def render_applications() -> None:
             lien_offre = p2.text_input("Lien vers l'offre")
             statut = p3.selectbox("Statut", STATUTS, index=1)
 
-            a1, a2, a3 = st.columns(3)
+            a1, a2, a3, a4 = st.columns(4)
             date_cand = a1.date_input("Date d'envoi", value=date.today(), format="DD/MM/YYYY")
             canal = a2.text_input("Canal (LinkedIn, site carrière, cooptation...)")
-            salaire = a3.text_input("Rémunération (souhaitée ou proposée)")
+            localisation = a3.text_input("Localisation (ville, télétravail, hybride...)")
+            salaire = a4.text_input("Rémunération (souhaitée ou proposée)")
 
             interet = st.slider("Intérêt pour le poste (1 à 5)", 1, 5, 3)
 
@@ -69,10 +69,10 @@ def render_applications() -> None:
                         """
                         INSERT INTO candidatures (
                             entreprise, site_web, secteur, poste, description_poste, lien_offre,
-                            date_candidature, canal, statut, salaire, date_relance, interet, ressenti
+                            date_candidature, canal, localisation, statut, salaire, date_relance, interet, ressenti
                         ) VALUES (
                             :entreprise, :site_web, :secteur, :poste, :description_poste, :lien_offre,
-                            :date_candidature, :canal, :statut, :salaire, :date_relance, :interet, :ressenti
+                            :date_candidature, :canal, :localisation, :statut, :salaire, :date_relance, :interet, :ressenti
                         )
                         """,
                         {
@@ -84,6 +84,7 @@ def render_applications() -> None:
                             "lien_offre": lien_offre.strip(),
                             "date_candidature": str(date_cand),
                             "canal": canal.strip(),
+                            "localisation": localisation.strip(),
                             "statut": statut,
                             "salaire": salaire.strip(),
                             "date_relance": str(date_relance) if date_relance else None,
