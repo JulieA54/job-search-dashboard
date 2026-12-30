@@ -134,7 +134,7 @@ def render_applications() -> None:
     df_view = pd.DataFrame(filtered)
     if not df_view.empty:
         cols_show = [c for c in ["id", "entreprise", "poste", "secteur", "date_candidature", "canal", "statut", "date_relance", "interet"] if c in df_view.columns]
-        st.dataframe(df_view[cols_show], use_container_width=True, hide_index=True)
+        st.dataframe(df_view[cols_show], width="stretch", hide_index=True)
     else:
         st.warning("Aucune candidature ne correspond aux filtres sélectionnés.")
         return

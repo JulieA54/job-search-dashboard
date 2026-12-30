@@ -71,7 +71,7 @@ def render_dashboard() -> None:
                 df_dates["periode"] = df_dates["date_parsed"].dt.to_period("M").astype(str)
                 evo = df_dates.groupby("periode", as_index=False).size().rename(columns={"size": "Candidatures"})
                 fig_evo = px.bar(evo, x="periode", y="Candidatures", labels={"periode": "Mois"})
-                st.plotly_chart(fig_evo, use_container_width=True)
+                st.plotly_chart(fig_evo, width="stretch")
             else:
                 st.info("Dates non reconnues au format AAAA-MM-JJ.")
         else:
@@ -82,7 +82,7 @@ def render_dashboard() -> None:
         st.markdown("#### Répartition par statut")
         df_statut = df.groupby("statut", as_index=False).size().rename(columns={"size": "Nombre"})
         fig_statut = px.pie(df_statut, names="statut", values="Nombre", hole=0.4)
-        st.plotly_chart(fig_statut, use_container_width=True)
+        st.plotly_chart(fig_statut, width="stretch")
 
     c3, c4 = st.columns(2)
 
@@ -93,7 +93,7 @@ def render_dashboard() -> None:
         df_canal["canal_clean"] = df_canal["canal"].fillna("").str.strip().replace("", "Non précisé")
         canaux = df_canal.groupby("canal_clean", as_index=False).size().rename(columns={"size": "Candidatures", "canal_clean": "Canal"})
         fig_canal = px.bar(canaux, x="Canal", y="Candidatures")
-        st.plotly_chart(fig_canal, use_container_width=True)
+        st.plotly_chart(fig_canal, width="stretch")
 
     # 4. Taux de passage aux entretiens
     with c4:

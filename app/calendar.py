@@ -154,7 +154,7 @@ def render_calendar_and_followups() -> None:
 
     if calendar_rows:
         df_cal = pd.DataFrame(calendar_rows).sort_values("Date", ascending=True)
-        st.dataframe(df_cal, use_container_width=True, hide_index=True)
+        st.dataframe(df_cal, width="stretch", hide_index=True)
     else:
         st.info("Aucun événement ou relance à afficher pour le moment.")
 

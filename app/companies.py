@@ -124,7 +124,7 @@ def render_companies_page() -> None:
             }
             for c in companies
         ]
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
         # --- Liste déroulante ---
         labels = {
@@ -145,9 +145,9 @@ def render_companies_page() -> None:
         # Liens cliquables rapides (pratique sur mobile / tablette)
         l1, l2 = st.columns(2)
         if comp.website:
-            l1.link_button("🌐 Ouvrir le site web", comp.website, use_container_width=True)
+            l1.link_button("🌐 Ouvrir le site web", comp.website, width="stretch")
         if comp.jobs_url:
-            l2.link_button("💼 Voir les offres d'emploi", comp.jobs_url, use_container_width=True)
+            l2.link_button("💼 Voir les offres d'emploi", comp.jobs_url, width="stretch")
 
         with st.form(f"edit_company_{comp.id}"):
             u1, u2, u3 = st.columns(3)
@@ -168,7 +168,7 @@ def render_companies_page() -> None:
             )
 
             col_save, col_del = st.columns([3, 1])
-            if col_save.form_submit_button("💾 Sauvegarder les modifications", use_container_width=True):
+            if col_save.form_submit_button("💾 Sauvegarder les modifications", width="stretch"):
                 comp.name = u_name.strip()
                 comp.location = u_loc.strip()
                 comp.sector = u_sector.strip()
